@@ -1,0 +1,619 @@
+<!-- =====================================================
+     FILE NAME: templates/mcqs.html
+===================================================== -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI MCQ Test | AcePrep AI</title>
+
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
+          rel='stylesheet'>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            background:#020817;
+            color:white;
+            padding:40px;
+            overflow-x:hidden;
+        }
+
+        .top{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:35px;
+            flex-wrap:wrap;
+            gap:20px;
+        }
+
+        .title h1{
+            color:#00c3ff;
+            font-size:46px;
+            margin-bottom:12px;
+        }
+
+        .title p{
+            color:#cbd5e1;
+            font-size:18px;
+            line-height:1.7;
+            max-width:800px;
+        }
+
+        .top-right{
+            display:flex;
+            align-items:center;
+            gap:20px;
+            flex-wrap:wrap;
+        }
+
+        .timer{
+            background:#031129;
+            padding:16px 28px;
+            border-radius:15px;
+            border:1px solid #0ea5e9;
+            color:#00ff99;
+            font-size:22px;
+            font-weight:bold;
+            box-shadow:0 0 20px rgba(0,195,255,0.25);
+        }
+
+        .back-btn{
+            text-decoration:none;
+            padding:15px 28px;
+            background:#00c3ff;
+            color:black;
+            border-radius:12px;
+            font-weight:bold;
+            transition:0.3s;
+        }
+
+        .back-btn:hover{
+            background:white;
+            transform:scale(1.05);
+        }
+
+        .settings{
+            max-width:1200px;
+            margin:auto;
+            margin-bottom:35px;
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+            gap:22px;
+        }
+
+        .setting-box{
+            background:#031129;
+            padding:25px;
+            border-radius:20px;
+            border:1px solid #0ea5e9;
+            transition:0.3s;
+        }
+
+        .setting-box:hover{
+            transform:translateY(-5px);
+            box-shadow:0 0 20px rgba(0,195,255,0.15);
+        }
+
+        .setting-box label{
+            display:block;
+            margin-bottom:14px;
+            color:#00c3ff;
+            font-weight:bold;
+            font-size:17px;
+        }
+
+        .setting-box select{
+            width:100%;
+            padding:15px;
+            border:none;
+            outline:none;
+            border-radius:12px;
+            background:#081a3a;
+            color:white;
+            font-size:16px;
+        }
+
+        .container{
+            max-width:1200px;
+            margin:auto;
+            background:#031129;
+            padding:50px;
+            border-radius:28px;
+            border:1px solid #0ea5e9;
+            box-shadow:0 0 35px rgba(0,195,255,0.08);
+        }
+
+        .ai-badge{
+            display:inline-block;
+            background:#00c3ff;
+            color:black;
+            padding:12px 22px;
+            border-radius:12px;
+            font-weight:bold;
+            margin-bottom:35px;
+            font-size:16px;
+        }
+
+        .question-box{
+            margin-bottom:50px;
+            padding-bottom:35px;
+            border-bottom:1px solid rgba(255,255,255,0.08);
+        }
+
+        .question-number{
+            color:#00ff99;
+            margin-bottom:14px;
+            font-size:19px;
+            font-weight:bold;
+        }
+
+        .question{
+            font-size:30px;
+            margin-bottom:30px;
+            color:#00c3ff;
+            line-height:1.6;
+        }
+
+        .option{
+            margin-bottom:18px;
+            background:#081a3a;
+            padding:20px;
+            border-radius:15px;
+            border:1px solid transparent;
+            transition:0.3s;
+            cursor:pointer;
+            display:block;
+            font-size:17px;
+        }
+
+        .option:hover{
+            border:1px solid #00c3ff;
+            transform:translateX(6px);
+            background:#0b224b;
+        }
+
+        .option input{
+            margin-right:15px;
+            transform:scale(1.2);
+            accent-color:#00c3ff;
+        }
+
+        .buttons{
+            display:flex;
+            gap:20px;
+            flex-wrap:wrap;
+            margin-top:30px;
+        }
+
+        button{
+            padding:16px 35px;
+            border:none;
+            background:#00c3ff;
+            color:black;
+            font-size:18px;
+            font-weight:bold;
+            border-radius:12px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        button:hover{
+            background:white;
+            transform:scale(1.05);
+        }
+
+        .generate-btn{
+            background:#00ff99;
+        }
+
+        .submit-btn{
+            background:#00c3ff;
+        }
+
+        .result{
+            margin-top:45px;
+            background:#081a3a;
+            padding:40px;
+            border-radius:22px;
+            border:1px solid #00ff99;
+        }
+
+        .result h2{
+            color:#00ff99;
+            font-size:40px;
+            margin-bottom:25px;
+        }
+
+        .result p{
+            color:#cbd5e1;
+            line-height:2;
+            font-size:18px;
+        }
+
+        .correct{
+            color:#00ff99;
+            font-weight:bold;
+        }
+
+        .wrong{
+            color:#ff4d6d;
+            font-weight:bold;
+        }
+
+        .analysis{
+            margin-top:25px;
+            background:#031129;
+            padding:25px;
+            border-radius:18px;
+            border:1px solid #0ea5e9;
+        }
+
+        .analysis h3{
+            color:#00c3ff;
+            margin-bottom:15px;
+            font-size:24px;
+        }
+
+        .analysis ul{
+            padding-left:20px;
+        }
+
+        .analysis li{
+            margin-bottom:12px;
+            color:#cbd5e1;
+            line-height:1.8;
+        }
+
+        @media(max-width:768px){
+
+            body{
+                padding:20px;
+            }
+
+            .container{
+                padding:25px;
+            }
+
+            .question{
+                font-size:23px;
+            }
+
+            .title h1{
+                font-size:34px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="top">
+
+    <div class="title">
+
+        <h1>AI MCQ Practice</h1>
+
+        <p>
+
+            AI generated technical questions with smart
+            evaluation, category filtering and instant
+            performance analysis system.
+
+        </p>
+
+    </div>
+
+    <div class="top-right">
+
+        <div class="timer">
+
+            ⏳ Time Left:
+            <span id="time">10:00</span>
+
+        </div>
+
+        <a href="/dashboard"
+           class="back-btn">
+
+            Back To Dashboard
+
+        </a>
+
+    </div>
+
+</div>
+
+<form method="POST">
+
+    <div class="settings">
+
+        <div class="setting-box">
+
+            <label>Select Category</label>
+
+            <select name="category" onchange="this.form.submit()">
+
+                <option {% if category == 'Python' %}selected{% endif %}>Python</option>
+                <option {% if category == 'Artificial Intelligence' %}selected{% endif %}>Artificial Intelligence</option>
+                <option {% if category == 'Machine Learning' %}selected{% endif %}>Machine Learning</option>
+                <option {% if category == 'Deep Learning' %}selected{% endif %}>Deep Learning</option>
+                <option {% if category == 'Web Development' %}selected{% endif %}>Web Development</option>
+                <option {% if category == 'Database' %}selected{% endif %}>Database</option>
+                <option {% if category == 'Cyber Security' %}selected{% endif %}>Cyber Security</option>
+                <option {% if category == 'Data Science' %}selected{% endif %}>Data Science</option>
+                <option {% if category == 'Java' %}selected{% endif %}>Java</option>
+                <option {% if category == 'C++' %}selected{% endif %}>C++</option>
+
+            </select>
+
+        </div>
+
+        <div class="setting-box">
+
+            <label>Difficulty Level</label>
+
+            <select name="difficulty" onchange="this.form.submit()">
+
+                <option {% if difficulty == 'Easy' %}selected{% endif %}>Easy</option>
+                <option {% if difficulty == 'Medium' %}selected{% endif %}>Medium</option>
+                <option {% if difficulty == 'Hard' %}selected{% endif %}>Hard</option>
+
+            </select>
+
+        </div>
+
+        <div class="setting-box">
+
+            <label>Question Type</label>
+
+            <select name="qtype" onchange="this.form.submit()">
+
+                <option {% if qtype == 'Technical MCQs' %}selected{% endif %}>Technical MCQs</option>
+                <option {% if qtype == 'Aptitude MCQs' %}selected{% endif %}>Aptitude MCQs</option>
+                <option {% if qtype == 'Programming Logic' %}selected{% endif %}>Programming Logic</option>
+                <option {% if qtype == 'Interview MCQs' %}selected{% endif %}>Interview MCQs</option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+    <div class="container">
+
+        <div class="ai-badge">
+
+            🤖 AI Powered MCQ Evaluation System
+
+        </div>
+
+        {% if questions %}
+
+            {% for q in questions %}
+
+            {% set question_index = loop.index0 %}
+
+            <div class="question-box">
+
+                <div class="question-number">
+
+                    Question {{ loop.index }}
+
+                </div>
+
+                <div class="question">
+
+                    {{ q.question }}
+
+                </div>
+
+                {% for option in q.options %}
+
+                <label class="option">
+
+                    <input
+                        type="radio"
+                        name="q{{ question_index }}"
+                        value="{{ option }}"
+                        required
+                    >
+
+                    {{ option }}
+
+                </label>
+
+                {% endfor %}
+
+            </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+        <div class="buttons">
+
+            <button
+                type="submit"
+                name="generate"
+                class="generate-btn"
+            >
+
+                Generate New AI Questions
+
+            </button>
+
+            <button
+                type="submit"
+                name="submit_test"
+                class="submit-btn"
+            >
+
+                Submit AI Test
+
+            </button>
+
+        </div>
+
+        {% if score is not none %}
+
+        <div class="result">
+
+            <h2>
+
+                🎯 AI Evaluation Result
+
+            </h2>
+
+            <p>
+
+                Total Questions:
+                <strong>{{ questions|length }}</strong>
+
+            </p>
+
+            <p class="correct">
+
+                Correct Answers:
+                {{ score }}
+
+            </p>
+
+            <p class="wrong">
+
+                Wrong Answers:
+                {{ questions|length - score }}
+
+            </p>
+
+            <p>
+
+                Accuracy:
+                <strong>
+
+                    {{ ((score / questions|length) * 100)|round }}%
+
+                </strong>
+
+            </p>
+
+            <div class="analysis">
+
+                <h3>AI Performance Analysis</h3>
+
+                <ul>
+
+                    {% if score >= 4 %}
+
+                    <li>
+                        Excellent performance detected by AI.
+                    </li>
+
+                    <li>
+                        You are technically strong in this category.
+                    </li>
+
+                    <li>
+                        You are highly recommended for interviews.
+                    </li>
+
+                    {% elif score >= 2 %}
+
+                    <li>
+                        Good performance but improvement is needed.
+                    </li>
+
+                    <li>
+                        Practice more medium and hard questions.
+                    </li>
+
+                    <li>
+                        Focus more on technical concepts.
+                    </li>
+
+                    {% else %}
+
+                    <li>
+                        AI detected weak technical performance.
+                    </li>
+
+                    <li>
+                        Practice daily MCQs before interviews.
+                    </li>
+
+                    <li>
+                        Improve programming and logical concepts.
+                    </li>
+
+                    {% endif %}
+
+                </ul>
+
+            </div>
+
+            {% if practice_topics %}
+            <div class="analysis" style="margin-top: 15px; border-left-color: #ef4444;">
+                <h3 style="color: #ef4444;">Recommended Practice Topics</h3>
+                <div style="white-space: pre-wrap; color: #475569; font-size: 16px; margin-top: 10px;">
+                    {{ practice_topics }}
+                </div>
+            </div>
+            {% endif %}
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</form>
+
+<script>
+
+    let time = 600;
+
+    const timer = document.getElementById("time");
+
+    setInterval(() => {
+
+        let minutes = Math.floor(time / 60);
+
+        let seconds = time % 60;
+
+        seconds = seconds < 10 ? "0" + seconds : seconds;
+
+        timer.innerHTML = `${minutes}:${seconds}`;
+
+        if(time > 0){
+
+            time--;
+
+        }
+
+    }, 1000);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Edit User | Admin Panel</title>
+
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
+          rel='stylesheet'>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            background:#020817;
+            color:white;
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:40px;
+        }
+
+        .container{
+            width:100%;
+            max-width:700px;
+            background:#031129;
+            padding:45px;
+            border-radius:25px;
+            border:1px solid #0ea5e9;
+            box-shadow:0 0 30px rgba(0,195,255,0.1);
+            position:relative;
+            overflow:hidden;
+        }
+
+        .container::before{
+            content:'';
+            position:absolute;
+            width:300px;
+            height:300px;
+            background:rgba(0,195,255,0.06);
+            border-radius:50%;
+            top:-120px;
+            right:-120px;
+        }
+
+        .top{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:35px;
+            flex-wrap:wrap;
+            gap:20px;
+        }
+
+        .top h1{
+            color:#00c3ff;
+            font-size:40px;
+        }
+
+        .back-btn{
+            text-decoration:none;
+            padding:13px 25px;
+            background:#00c3ff;
+            color:black;
+            border-radius:12px;
+            font-weight:bold;
+            transition:0.3s;
+        }
+
+        .back-btn:hover{
+            background:white;
+            transform:scale(1.05);
+        }
+
+        .form-group{
+            margin-bottom:28px;
+        }
+
+        .form-group label{
+            display:block;
+            margin-bottom:12px;
+            color:#00c3ff;
+            font-size:18px;
+            font-weight:bold;
+        }
+
+        .form-group input{
+            width:100%;
+            padding:16px;
+            border:none;
+            outline:none;
+            border-radius:12px;
+            background:#081a3a;
+            color:white;
+            font-size:16px;
+            border:1px solid transparent;
+            transition:0.3s;
+        }
+
+        .form-group input:focus{
+            border:1px solid #00c3ff;
+            box-shadow:0 0 12px rgba(0,195,255,0.3);
+        }
+
+        .btn{
+            width:100%;
+            padding:17px;
+            border:none;
+            background:#00c3ff;
+            color:black;
+            font-size:18px;
+            font-weight:bold;
+            border-radius:14px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .btn:hover{
+            background:white;
+            transform:scale(1.03);
+        }
+
+        .icon{
+            text-align:center;
+            margin-bottom:30px;
+        }
+
+        .icon i{
+            font-size:90px;
+            color:#00c3ff;
+        }
+
+        .info{
+            text-align:center;
+            color:#cbd5e1;
+            margin-bottom:35px;
+            line-height:1.8;
+            font-size:16px;
+        }
+
+        @media(max-width:768px){
+
+            body{
+                padding:20px;
+            }
+
+            .container{
+                padding:30px;
+            }
+
+            .top h1{
+                font-size:32px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="top">
+
+            <h1>
+
+                Edit User
+
+            </h1>
+
+            <a href="/admin_dashboard"
+               class="back-btn">
+
+                Back
+
+            </a>
+
+        </div>
+
+        <div class="icon">
+
+            <i class='bx bx-user-circle'></i>
+
+        </div>
+
+        <div class="info">
+
+            Update user account information
+            using the admin management system.
+
+        </div>
+
+        <form method="POST">
+
+            <div class="form-group">
+
+                <label>
+
+                    Full Name
+
+                </label>
+
+                <input type="text"
+                       name="name"
+                       value="{{ user.name }}"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+
+                    Email Address
+
+                </label>
+
+                <input type="email"
+                       name="email"
+                       value="{{ user.email }}"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+
+                    Password
+
+                </label>
+
+                <input type="password"
+                       name="password"
+                       placeholder="Leave blank to keep current password">
+
+            </div>
+
+            <button type="submit"
+                    class="btn">
+
+                Update User
+
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>

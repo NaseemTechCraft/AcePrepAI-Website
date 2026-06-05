@@ -1,0 +1,1456 @@
+<!-- FILE NAME: templates/index.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        AcePrep AI
+    </title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            scroll-behavior:smooth;
+        }
+
+        body{
+            font-family:'Poppins',sans-serif;
+            background:#eef4ff;
+            overflow-x:hidden;
+        }
+
+        img{
+            max-width:100%;
+            display:block;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .navbar{
+
+            width:100%;
+            min-height:95px;
+
+            background:linear-gradient(
+                90deg,
+                #1e293b,
+                #334155,
+                #475569
+            );
+
+            display:flex;
+
+            justify-content:space-between;
+
+            align-items:center;
+
+            padding:18px 70px;
+
+            position:sticky;
+
+            top:0;
+
+            z-index:1000;
+
+            box-shadow:0 5px 20px rgba(0,0,0,0.15);
+
+        }
+
+        .logo-section{
+
+            display:flex;
+
+            align-items:center;
+
+            gap:15px;
+
+        }
+
+        .logo-section img{
+
+            width:70px;
+            height:70px;
+
+            border-radius:50%;
+
+            object-fit:cover;
+
+            border:3px solid #22d3ee;
+
+            box-shadow:0 0 20px #22d3ee;
+
+        }
+
+        .logo-section h1{
+
+            color:white;
+
+            font-size:34px;
+
+            font-weight:700;
+
+        }
+
+        .nav-links{
+
+            display:flex;
+
+            gap:35px;
+
+            flex-wrap:wrap;
+
+            justify-content:center;
+
+        }
+
+        .nav-links a{
+
+            text-decoration:none;
+
+            color:white;
+
+            font-size:20px;
+
+            font-weight:600;
+
+            transition:0.3s;
+
+        }
+
+        .nav-links a:hover{
+
+            color:#22d3ee;
+
+        }
+
+        .auth-buttons{
+
+            display:flex;
+
+            gap:15px;
+
+            flex-wrap:wrap;
+
+            justify-content:center;
+
+        }
+
+        .auth-buttons a{
+
+            text-decoration:none;
+
+            background:#22d3ee;
+
+            color:black;
+
+            padding:13px 28px;
+
+            border-radius:12px;
+
+            font-size:18px;
+
+            font-weight:700;
+
+            transition:0.4s;
+
+        }
+
+        .auth-buttons a:hover{
+
+            background:#7c3aed;
+
+            color:white;
+
+            transform:translateY(-3px);
+
+        }
+
+        /* ================= HERO ================= */
+
+        .hero{
+
+            width:100%;
+
+            min-height:92vh;
+
+            display:flex;
+
+            justify-content:space-between;
+
+            align-items:center;
+
+            padding:60px 8%;
+
+            gap:50px;
+
+            background:linear-gradient(
+                135deg,
+                #eef4ff,
+                #dbeafe,
+                #ede9fe
+            );
+
+        }
+
+        .hero-text{
+
+            width:50%;
+
+        }
+
+        .hero-text h1{
+
+            font-size:62px;
+
+            line-height:1.2;
+
+            color:#0f172a;
+
+            margin-bottom:25px;
+
+            font-weight:800;
+
+        }
+
+        .hero-text span{
+
+            color:#6d28d9;
+
+        }
+
+        .hero-text p{
+
+            font-size:23px;
+
+            color:#475569;
+
+            line-height:1.8;
+
+            margin-bottom:35px;
+
+        }
+
+        .hero-buttons{
+
+            display:flex;
+
+            gap:20px;
+
+            margin-top:10px;
+
+            flex-wrap:wrap;
+
+        }
+
+        .btn1{
+
+            background:#6d28d9;
+
+            color:white;
+
+            padding:16px 38px;
+
+            border-radius:14px;
+
+            text-decoration:none;
+
+            font-size:20px;
+
+            font-weight:700;
+
+            transition:0.4s;
+
+        }
+
+        .btn1:hover{
+
+            transform:translateY(-5px);
+
+            box-shadow:0 10px 25px rgba(109,40,217,0.4);
+
+        }
+
+        .btn2{
+
+            border:3px solid #6d28d9;
+
+            color:#6d28d9;
+
+            padding:16px 38px;
+
+            border-radius:14px;
+
+            text-decoration:none;
+
+            font-size:20px;
+
+            font-weight:700;
+
+            transition:0.4s;
+
+        }
+
+        .btn2:hover{
+
+            background:#6d28d9;
+
+            color:white;
+
+            transform:translateY(-5px);
+
+        }
+
+        .hero-image{
+
+            width:42%;
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
+        }
+
+        .hero-image img{
+
+            width:100%;
+
+            max-width:520px;
+
+            height:auto;
+
+            border-radius:30px;
+
+            box-shadow:0 0 35px rgba(0,0,0,0.15);
+
+            animation:floatImage 4s ease-in-out infinite;
+
+        }
+
+        @keyframes floatImage{
+
+            0%{
+                transform:translateY(0px);
+            }
+
+            50%{
+                transform:translateY(-20px);
+            }
+
+            100%{
+                transform:translateY(0px);
+            }
+
+        }
+
+        /* ================= FEATURES ================= */
+
+        .features{
+
+            padding:100px 8%;
+
+            background:linear-gradient(
+                180deg,
+                #eef4ff,
+                #dbeafe
+            );
+
+        }
+
+        .section-title{
+
+            text-align:center;
+
+            margin-bottom:20px;
+
+            font-size:55px;
+
+            color:#0f172a;
+
+            font-weight:800;
+
+        }
+
+        .section-description{
+
+            text-align:center;
+
+            font-size:22px;
+
+            color:#64748b;
+
+            max-width:1100px;
+
+            margin:auto;
+
+            line-height:1.8;
+
+            margin-bottom:70px;
+
+        }
+
+        .feature-container{
+
+            display:grid;
+
+            grid-template-columns:repeat(
+                auto-fit,
+                minmax(260px,1fr)
+            );
+
+            gap:30px;
+
+        }
+
+        .feature-card{
+
+            background:white;
+
+            padding:40px 30px;
+
+            border-radius:24px;
+
+            transition:0.4s;
+
+            box-shadow:0 10px 25px rgba(0,0,0,0.08);
+
+            border:1px solid #dbeafe;
+
+        }
+
+        .feature-card:hover{
+
+            transform:translateY(-10px) scale(1.03);
+
+            background:linear-gradient(
+                135deg,
+                #6d28d9,
+                #06b6d4
+            );
+
+            color:white;
+
+            box-shadow:0 20px 40px rgba(0,0,0,0.2);
+
+        }
+
+        .feature-card:hover p{
+
+            color:white;
+
+        }
+
+        .feature-card h2{
+
+            font-size:28px;
+
+            margin-bottom:18px;
+
+        }
+
+        .feature-card p{
+
+            font-size:18px;
+
+            line-height:1.8;
+
+            color:#475569;
+
+        }
+
+        /* ================= ABOUT ================= */
+
+        .about{
+
+            padding:100px 8%;
+
+            background:#eef2ff;
+
+            display:flex;
+
+            justify-content:space-between;
+
+            align-items:center;
+
+            gap:60px;
+
+        }
+
+        .about-image{
+
+            width:42%;
+
+        }
+
+        .about-image img{
+
+            width:100%;
+
+            border-radius:30px;
+
+            box-shadow:0 0 30px rgba(0,0,0,0.15);
+
+        }
+
+        .about-content{
+
+            width:52%;
+
+        }
+
+        .about-content h1{
+
+            font-size:55px;
+
+            color:#0f172a;
+
+            margin-bottom:25px;
+
+        }
+
+        .about-content p{
+
+            font-size:22px;
+
+            color:#475569;
+
+            line-height:1.9;
+
+            margin-bottom:25px;
+
+        }
+
+        .about-content ul{
+
+            padding-left:25px;
+
+        }
+
+        .about-content li{
+
+            font-size:22px;
+
+            margin-bottom:15px;
+
+            color:#1e293b;
+
+        }
+
+        /* ================= STATS ================= */
+
+        .stats{
+
+            padding:80px 8%;
+
+            background:#eef4ff;
+
+        }
+
+        .stats-container{
+
+            display:grid;
+
+            grid-template-columns:repeat(
+                auto-fit,
+                minmax(220px,1fr)
+            );
+
+            gap:25px;
+
+        }
+
+        .stat-box{
+
+            background:linear-gradient(
+                135deg,
+                #7c3aed,
+                #4f46e5
+            );
+
+            color:white;
+
+            padding:45px 25px;
+
+            border-radius:24px;
+
+            text-align:center;
+
+            transition:0.4s;
+
+        }
+
+        .stat-box:hover{
+
+            transform:translateY(-10px);
+
+            box-shadow:0 15px 35px rgba(124,58,237,0.35);
+
+        }
+
+        .stat-box h1{
+
+            font-size:55px;
+
+            margin-bottom:10px;
+
+        }
+
+        .stat-box p{
+
+            font-size:22px;
+
+        }
+
+        /* ================= CONTACT ================= */
+
+        .contact{
+
+            padding:100px 8%;
+
+            background:#eef4ff;
+
+        }
+
+        .contact-box{
+
+            background:linear-gradient(
+                135deg,
+                #0f172a,
+                #1e293b
+            );
+
+            border-radius:35px;
+
+            padding:80px 50px;
+
+            text-align:center;
+
+            color:white;
+
+            box-shadow:0 10px 40px rgba(0,0,0,0.2);
+
+        }
+
+        .contact-box h1{
+
+            font-size:55px;
+
+            margin-bottom:20px;
+
+        }
+
+        .contact-box p{
+
+            font-size:22px;
+
+            line-height:1.8;
+
+            color:#dbeafe;
+
+            max-width:1000px;
+
+            margin:auto;
+
+            margin-bottom:40px;
+
+        }
+
+        .contact-cards{
+
+            display:flex;
+
+            justify-content:center;
+
+            flex-wrap:wrap;
+
+            gap:25px;
+
+            margin-bottom:40px;
+
+        }
+
+        .contact-card{
+
+            background:linear-gradient(
+                135deg,
+                #7c3aed,
+                #06b6d4
+            );
+
+            padding:30px;
+
+            border-radius:20px;
+
+            width:260px;
+
+            transition:0.4s;
+
+        }
+
+        .contact-card:hover{
+
+            transform:translateY(-8px);
+
+        }
+
+        .contact-card h3{
+
+            font-size:24px;
+
+            margin-bottom:12px;
+
+        }
+
+        .contact-card span{
+
+            font-size:18px;
+
+        }
+
+        .contact-btn{
+
+            display:inline-block;
+
+            background:#06b6d4;
+
+            color:white;
+
+            padding:16px 38px;
+
+            border-radius:14px;
+
+            text-decoration:none;
+
+            font-size:20px;
+
+            font-weight:700;
+
+            transition:0.4s;
+
+        }
+
+        .contact-btn:hover{
+
+            background:#7c3aed;
+
+            transform:translateY(-4px);
+
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer{
+
+            background:#0f172a;
+
+            color:white;
+
+            padding:80px 8% 30px;
+
+        }
+
+        .footer-container{
+
+            display:grid;
+
+            grid-template-columns:repeat(
+                auto-fit,
+                minmax(220px,1fr)
+            );
+
+            gap:40px;
+
+        }
+
+        .footer-box h2{
+
+            font-size:28px;
+
+            margin-bottom:22px;
+
+            color:#22d3ee;
+
+        }
+
+        .footer-box p,
+        .footer-box a{
+
+            font-size:18px;
+
+            color:#dbeafe;
+
+            line-height:2;
+
+            text-decoration:none;
+
+            display:block;
+
+        }
+
+        .footer-box a:hover{
+
+            color:#22d3ee;
+
+        }
+
+        .footer-bottom{
+
+            text-align:center;
+
+            margin-top:50px;
+
+            border-top:1px solid rgba(255,255,255,0.1);
+
+            padding-top:25px;
+
+            color:#94a3b8;
+
+            font-size:18px;
+
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width:1100px){
+
+            .hero,
+            .about{
+
+                flex-direction:column;
+
+                text-align:center;
+
+            }
+
+            .hero-text,
+            .hero-image,
+            .about-image,
+            .about-content{
+
+                width:100%;
+
+            }
+
+            .hero-buttons{
+
+                justify-content:center;
+
+            }
+
+            .about-content ul{
+
+                text-align:left;
+
+            }
+
+            .navbar{
+
+                flex-direction:column;
+
+                height:auto;
+
+                padding:20px;
+
+                gap:20px;
+
+            }
+
+        }
+
+        @media(max-width:768px){
+
+            .navbar{
+
+                padding:20px;
+
+            }
+
+            .logo-section h1{
+
+                font-size:28px;
+
+            }
+
+            .hero{
+
+                padding:50px 20px;
+
+            }
+
+            .hero-text h1{
+
+                font-size:42px;
+
+            }
+
+            .hero-text p{
+
+                font-size:18px;
+
+            }
+
+            .section-title{
+
+                font-size:40px;
+
+            }
+
+            .section-description{
+
+                font-size:18px;
+
+            }
+
+            .about-content h1{
+
+                font-size:40px;
+
+            }
+
+            .about-content p{
+
+                font-size:18px;
+
+            }
+
+            .about-content li{
+
+                font-size:18px;
+
+            }
+
+            .contact-box{
+
+                padding:50px 25px;
+
+            }
+
+            .contact-box h1{
+
+                font-size:40px;
+
+            }
+
+            .contact-box p{
+
+                font-size:18px;
+
+            }
+
+            .nav-links{
+
+                gap:15px;
+
+            }
+
+            .nav-links a{
+
+                font-size:17px;
+
+            }
+
+            .auth-buttons a{
+
+                padding:10px 18px;
+
+                font-size:16px;
+
+            }
+
+            .btn1,
+            .btn2{
+
+                width:100%;
+
+                text-align:center;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar">
+
+        <div class="logo-section">
+
+            <img
+                src="{{ url_for('static', filename='images/AI.png') }}"
+                alt="AcePrep AI"
+            >
+
+            <h1>
+                AcePrep AI
+            </h1>
+
+        </div>
+
+        <div class="nav-links">
+
+            <a href="#">
+                Home
+            </a>
+
+            <a href="#features">
+                Features
+            </a>
+
+            <a href="#about">
+                About
+            </a>
+
+            <a href="#contact">
+                Contact
+            </a>
+
+        </div>
+
+        <div class="auth-buttons">
+
+            <a href="/login">
+                Login
+            </a>
+
+            <a href="/register">
+                Register
+            </a>
+
+            <a href="/admin">
+                Admin
+            </a>
+
+        </div>
+
+    </nav>
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero">
+
+        <div class="hero-text">
+
+            <h1>
+
+                Prepare Smarter
+                <br>
+
+                With
+                <span>
+                    AI Powered
+                </span>
+
+                <br>
+
+                Learning
+
+            </h1>
+
+            <p>
+
+                AcePrep AI helps students and developers improve
+                interview preparation, technical skills and aptitude
+                performance using Artificial Intelligence.
+
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="/register" class="btn1">
+                    Get Started
+                </a>
+
+                <a href="#about" class="btn2">
+                    Learn More
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+
+            <img
+                src="{{ url_for('static', filename='images/AII.png') }}"
+                alt="AI Learning"
+            >
+
+        </div>
+
+    </section>
+
+    <!-- ================= FEATURES ================= -->
+
+    <section class="features" id="features">
+
+        <h1 class="section-title">
+            Powerful AI Features
+        </h1>
+
+        <p class="section-description">
+
+            AcePrep AI provides modern Artificial Intelligence
+            based tools for interview preparation, aptitude
+            practice, performance analysis and career improvement.
+
+        </p>
+
+        <div class="feature-container">
+
+            <div class="feature-card">
+
+                <h2>
+                    AI Interviews
+                </h2>
+
+                <p>
+
+                    Practice real HR and technical interviews
+                    with intelligent AI generated questions.
+
+                </p>
+
+            </div>
+
+            <div class="feature-card">
+
+                <h2>
+                    MCQs Practice
+                </h2>
+
+                <p>
+
+                    Solve technical and aptitude MCQs
+                    with instant score and feedback system.
+
+                </p>
+
+            </div>
+
+            <div class="feature-card">
+
+                <h2>
+                    Performance Analytics
+                </h2>
+
+                <p>
+
+                    Analyze strengths and weaknesses through
+                    modern AI performance tracking.
+
+                </p>
+
+            </div>
+
+            <div class="feature-card">
+
+                <h2>
+                    Career Guidance
+                </h2>
+
+                <p>
+
+                    Improve interview confidence and career
+                    growth with AI based preparation.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+
+    <section class="about" id="about">
+
+        <div class="about-image">
+
+            <img
+                src="{{ url_for('static', filename='images/AI.png') }}"
+                alt="About AI"
+            >
+
+        </div>
+
+        <div class="about-content">
+
+            <h1>
+                About AcePrep AI
+            </h1>
+
+            <p>
+
+                AcePrep AI is a professional Artificial
+                Intelligence based interview preparation
+                platform designed for students, developers
+                and job seekers to improve interviews,
+                technical assessments and aptitude skills.
+
+            </p>
+
+            <ul>
+
+                <li>
+                    Smart AI Interviews
+                </li>
+
+                <li>
+                    Technical MCQs Practice
+                </li>
+
+                <li>
+                    Performance Analytics
+                </li>
+
+                <li>
+                    Career Guidance
+                </li>
+
+            </ul>
+
+        </div>
+
+    </section>
+
+    <!-- ================= STATS ================= -->
+
+    <section class="stats">
+
+        <div class="stats-container">
+
+            <div class="stat-box">
+
+                <h1>
+                    10K+
+                </h1>
+
+                <p>
+                    Practice Questions
+                </p>
+
+            </div>
+
+            <div class="stat-box">
+
+                <h1>
+                    5K+
+                </h1>
+
+                <p>
+                    Students
+                </p>
+
+            </div>
+
+            <div class="stat-box">
+
+                <h1>
+                    95%
+                </h1>
+
+                <p>
+                    Success Rate
+                </p>
+
+            </div>
+
+            <div class="stat-box">
+
+                <h1>
+                    24/7
+                </h1>
+
+                <p>
+                    AI Support
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+
+    <section class="contact" id="contact">
+
+        <div class="contact-box">
+
+            <h1>
+                Contact AcePrep AI
+            </h1>
+
+            <p>
+
+                Need help regarding interviews,
+                technical preparation or career guidance?
+                Our AI powered system is always ready
+                to support students and developers.
+
+            </p>
+
+            <div class="contact-cards">
+
+                <div class="contact-card">
+
+                    <h3>
+                        Email Support
+                    </h3>
+
+                    <span>
+                        aceprepai@gmail.com
+                    </span>
+
+                </div>
+
+                <div class="contact-card">
+
+                    <h3>
+                        Phone Support
+                    </h3>
+
+                    <span>
+                        +92 300 1234567
+                    </span>
+
+                </div>
+
+                <div class="contact-card">
+
+                    <h3>
+                        Availability
+                    </h3>
+
+                    <span>
+                        24/7 AI Assistance
+                    </span>
+
+                </div>
+
+            </div>
+
+            <a href="/login" class="contact-btn">
+
+                Start Preparation
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <div class="footer-container">
+
+            <div class="footer-box">
+
+                <h2>
+                    AcePrep AI
+                </h2>
+
+                <p>
+
+                    AI Powered Interview Preparation
+                    Platform for Students and Developers.
+
+                </p>
+
+            </div>
+
+            <div class="footer-box">
+
+                <h2>
+                    Quick Links
+                </h2>
+
+                <a href="#">
+                    Home
+                </a>
+
+                <a href="#features">
+                    Features
+                </a>
+
+                <a href="#about">
+                    About
+                </a>
+
+            </div>
+
+            <div class="footer-box">
+
+                <h2>
+                    Services
+                </h2>
+
+                <a href="#">
+                    AI Interviews
+                </a>
+
+                <a href="#">
+                    MCQs Practice
+                </a>
+
+                <a href="#">
+                    Career Prediction
+                </a>
+
+            </div>
+
+            <div class="footer-box">
+
+                <h2>
+                    Contact
+                </h2>
+
+                <p>
+                    Email: aceprepai@gmail.com
+                </p>
+
+                <p>
+                    Phone: +92 300 1234567
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            © 2026 AcePrep AI | Final Year Project
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

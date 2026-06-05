@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register | AcePrep AI</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial;
+        }
+
+        body{
+            background:#020817;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+            color:white;
+        }
+
+        .container{
+            width:450px;
+            background:#031129;
+            padding:40px;
+            border-radius:20px;
+            border:1px solid #0ea5e9;
+            box-shadow:0 0 25px rgba(0,195,255,0.3);
+            text-align:center;
+        }
+
+        .logo{
+            width:110px;
+            height:110px;
+            border-radius:50%;
+            border:3px solid #00c3ff;
+            box-shadow:0 0 20px #00c3ff;
+            margin-bottom:20px;
+            object-fit:cover;
+        }
+
+        h1{
+            color:#00c3ff;
+            margin-bottom:30px;
+            font-size:40px;
+        }
+
+        input{
+            width:100%;
+            padding:15px;
+            margin:12px 0;
+            border:none;
+            border-radius:10px;
+            background:#0f172a;
+            color:white;
+            font-size:16px;
+        }
+
+        button{
+            width:100%;
+            padding:15px;
+            margin-top:20px;
+            border:none;
+            border-radius:10px;
+            background:#00c3ff;
+            color:black;
+            font-size:18px;
+            font-weight:bold;
+            cursor:pointer;
+        }
+
+        button:hover{
+            opacity:0.9;
+        }
+
+        .back-btn{
+            display:inline-block;
+            margin-top:20px;
+            text-decoration:none;
+            color:#00c3ff;
+            font-weight:bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <img
+            src="{{ url_for('static', filename='images/AI.png') }}"
+            class="logo"
+        >
+
+        <h1>Create Account</h1>
+
+        <form method="POST">
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Enter Name"
+                required
+            >
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Enter Email"
+                required
+            >
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Enter Password"
+                required
+            >
+
+            <button type="submit">
+                Register
+            </button>
+
+        </form>
+
+        <a href="/" class="back-btn">
+            ← Back To Home
+        </a>
+
+    </div>
+
+</body>
+
+</html>

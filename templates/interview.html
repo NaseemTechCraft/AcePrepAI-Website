@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Interview | AcePrep AI</title>
+
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
+          rel='stylesheet'>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            background:#020817;
+            color:white;
+            padding:40px;
+            overflow-x:hidden;
+        }
+
+        /* TOP BAR */
+
+        .top{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:40px;
+            flex-wrap:wrap;
+            gap:20px;
+        }
+
+        .title h1{
+            color:#00c3ff;
+            font-size:48px;
+            margin-bottom:12px;
+        }
+
+        .title p{
+            color:#cbd5e1;
+            font-size:18px;
+            line-height:1.8;
+        }
+
+        .top-right{
+            display:flex;
+            align-items:center;
+            gap:20px;
+            flex-wrap:wrap;
+        }
+
+        .timer{
+            background:#031129;
+            padding:16px 28px;
+            border-radius:15px;
+            border:1px solid #0ea5e9;
+            color:#00ff99;
+            font-size:22px;
+            font-weight:bold;
+            box-shadow:0 0 20px rgba(0,195,255,0.2);
+        }
+
+        .back-btn{
+            text-decoration:none;
+            padding:15px 30px;
+            background:#00c3ff;
+            color:black;
+            border-radius:12px;
+            font-weight:bold;
+            transition:0.3s;
+        }
+
+        .back-btn:hover{
+            background:white;
+            transform:scale(1.05);
+        }
+
+        /* SETTINGS */
+
+        .settings{
+            max-width:1150px;
+            margin:auto;
+            margin-bottom:30px;
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+            gap:22px;
+        }
+
+        .setting-box{
+            background:#031129;
+            padding:25px;
+            border-radius:20px;
+            border:1px solid #0ea5e9;
+            transition:0.3s;
+        }
+
+        .setting-box:hover{
+            transform:translateY(-5px);
+            box-shadow:0 0 20px rgba(0,195,255,0.12);
+        }
+
+        .setting-box label{
+            display:block;
+            margin-bottom:14px;
+            color:#00c3ff;
+            font-weight:bold;
+            font-size:17px;
+        }
+
+        .setting-box select{
+            width:100%;
+            padding:15px;
+            border:none;
+            outline:none;
+            border-radius:12px;
+            background:#081a3a;
+            color:white;
+            font-size:16px;
+        }
+
+        /* MAIN CONTAINER */
+
+        .container{
+            max-width:1150px;
+            margin:auto;
+            background:#031129;
+            padding:50px;
+            border-radius:28px;
+            border:1px solid #0ea5e9;
+            box-shadow:0 0 35px rgba(0,195,255,0.08);
+            position:relative;
+            overflow:hidden;
+        }
+
+        .container::before{
+            content:'';
+            position:absolute;
+            width:350px;
+            height:350px;
+            background:rgba(0,195,255,0.05);
+            border-radius:50%;
+            top:-140px;
+            right:-120px;
+        }
+
+        .ai-badge{
+            display:inline-block;
+            background:#00c3ff;
+            color:black;
+            padding:12px 22px;
+            border-radius:12px;
+            font-weight:bold;
+            margin-bottom:35px;
+            font-size:16px;
+        }
+
+        /* QUESTION */
+
+        .question-box{
+            background:#081a3a;
+            padding:35px;
+            border-radius:22px;
+            margin-bottom:35px;
+            border:1px solid rgba(255,255,255,0.06);
+        }
+
+        .question-title{
+            color:#00ff99;
+            font-size:18px;
+            margin-bottom:15px;
+            font-weight:bold;
+        }
+
+        .question{
+            font-size:32px;
+            line-height:1.7;
+            color:#00c3ff;
+        }
+
+        /* ANSWER */
+
+        .answer-box{
+            margin-top:35px;
+        }
+
+        .answer-box label{
+            display:block;
+            margin-bottom:16px;
+            color:#00c3ff;
+            font-size:20px;
+            font-weight:bold;
+        }
+
+        textarea{
+            width:100%;
+            height:230px;
+            background:#081a3a;
+            border:none;
+            outline:none;
+            border-radius:18px;
+            padding:22px;
+            color:white;
+            font-size:18px;
+            resize:none;
+            line-height:1.8;
+            border:1px solid transparent;
+            transition:0.3s;
+        }
+
+        textarea:focus{
+            border:1px solid #00c3ff;
+            box-shadow:0 0 20px rgba(0,195,255,0.2);
+        }
+
+        textarea::placeholder{
+            color:#94a3b8;
+        }
+
+        /* BUTTONS */
+
+        .buttons{
+            display:flex;
+            gap:20px;
+            flex-wrap:wrap;
+            margin-top:30px;
+        }
+
+        button{
+            padding:16px 36px;
+            border:none;
+            border-radius:12px;
+            font-size:18px;
+            font-weight:bold;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .submit-btn{
+            background:#00c3ff;
+            color:black;
+        }
+
+        .submit-btn:hover{
+            background:white;
+            transform:scale(1.05);
+        }
+
+        .next-btn{
+            background:#00ff99;
+            color:black;
+        }
+
+        .next-btn:hover{
+            background:white;
+            transform:scale(1.05);
+        }
+
+        /* SUCCESS */
+
+        .success{
+            margin-top:35px;
+            background:#052e16;
+            padding:25px;
+            border-radius:18px;
+            border:1px solid #00ff99;
+        }
+
+        .success h2{
+            color:#00ff99;
+            margin-bottom:12px;
+            font-size:30px;
+        }
+
+        .success p{
+            color:#d1fae5;
+            line-height:1.8;
+            font-size:17px;
+        }
+
+        /* ANALYSIS */
+
+        .analysis{
+            margin-top:35px;
+            background:#081a3a;
+            padding:30px;
+            border-radius:22px;
+            border:1px solid #0ea5e9;
+        }
+
+        .analysis h2{
+            color:#00c3ff;
+            margin-bottom:18px;
+            font-size:30px;
+        }
+
+        .analysis p{
+            color:#cbd5e1;
+            line-height:2;
+            margin-bottom:15px;
+            font-size:17px;
+        }
+
+        .analysis ul{
+            padding-left:22px;
+        }
+
+        .analysis li{
+            margin-bottom:14px;
+            color:#cbd5e1;
+            line-height:1.9;
+        }
+
+        /* SCORE */
+
+        .score-box{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+            gap:22px;
+            margin-top:35px;
+        }
+
+        .score-card{
+            background:#081a3a;
+            padding:28px;
+            border-radius:20px;
+            border:1px solid #0ea5e9;
+            text-align:center;
+            transition:0.3s;
+        }
+
+        .score-card:hover{
+            transform:translateY(-6px);
+            box-shadow:0 0 20px rgba(0,195,255,0.15);
+        }
+
+        .score-card h3{
+            color:#cbd5e1;
+            margin-bottom:14px;
+            font-size:18px;
+        }
+
+        .score-card h1{
+            color:#00ff99;
+            font-size:42px;
+        }
+
+        /* AI TIPS */
+
+        .tips{
+            margin-top:40px;
+            background:#081a3a;
+            padding:35px;
+            border-radius:22px;
+            border:1px solid #0ea5e9;
+        }
+
+        .tips h2{
+            color:#00c3ff;
+            margin-bottom:20px;
+            font-size:30px;
+        }
+
+        .tips p{
+            color:#cbd5e1;
+            line-height:2;
+            font-size:17px;
+        }
+
+        /* VOICE FEATURES */
+        .voice-controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .voice-btn {
+            background: #6d28d9;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .voice-btn:hover {
+            background: #7c3aed;
+            transform: translateY(-2px);
+        }
+
+        .mic-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .mic-btn.listening {
+            animation: pulse 1.5s infinite;
+            background: #22c55e;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+            70% { transform: scale(1.1); box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        }
+
+        @media(max-width:768px){
+
+            body{
+                padding:20px;
+            }
+
+            .container{
+                padding:25px;
+            }
+
+            .title h1{
+                font-size:35px;
+            }
+
+            .question{
+                font-size:24px;
+            }
+
+            textarea{
+                height:180px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- TOP -->
+
+    <div class="top">
+
+        <div class="title">
+
+            <h1>AI Mock Interview</h1>
+
+            <p>
+
+                Practice HR and technical interviews with
+                Artificial Intelligence powered evaluation system.
+
+            </p>
+
+        </div>
+
+        <div class="top-right">
+
+            <div class="timer">
+
+                🎤 AI Interview Mode
+
+            </div>
+
+            <a href="/dashboard"
+               class="back-btn">
+
+                Back To Dashboard
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- SETTINGS -->
+
+    <div class="settings">
+
+        <form method="POST" id="settingsForm">
+            <div class="setting-box">
+
+                <label>Interview Type</label>
+
+                <select name="itype" onchange="document.getElementById('settingsForm').submit()">
+
+                    <option value="HR Interview">HR Interview</option>
+                    <option value="Technical Interview">Technical Interview</option>
+                    <option value="AI Engineer Interview">AI Engineer Interview</option>
+                    <option value="Python Developer">Python Developer</option>
+                    <option value="Web Development">Web Development</option>
+
+                </select>
+
+            </div>
+
+            <div class="setting-box">
+
+                <label>Difficulty Level</label>
+
+                <select name="difficulty" onchange="document.getElementById('settingsForm').submit()">
+
+                    <option value="Easy">Easy</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Hard">Hard</option>
+
+                </select>
+
+            </div>
+
+            <div class="setting-box">
+
+                <label>Interview Round</label>
+
+                <select name="category" onchange="document.getElementById('settingsForm').submit()">
+
+                    <option value="Initial Screening">Initial Screening</option>
+                    <option value="Technical Round">Technical Round</option>
+                    <option value="Final HR Round">Final HR Round</option>
+
+                </select>
+
+            </div>
+        </form>
+
+    </div>
+
+    <!-- MAIN -->
+
+    <div class="container">
+
+        <div class="ai-badge">        </div>
+
+        <form method="POST">
+
+            <div class="question-box">
+
+                <div class="question-title">
+                    Interview Question
+                </div>
+
+                <div class="voice-controls">
+                    <button type="button" class="voice-btn" onclick="speakQuestion()">
+                        <i class='bx bx-volume-full'></i> Speak Question
+                    </button>
+                </div>
+
+                <div class="question" id="interviewQuestion">
+                    {{ question }}
+                </div>
+
+            </div>
+
+            <div class="answer-box">
+
+                <label>
+                    Write or Speak Your Answer
+                </label>
+
+                <div style="display: flex; gap: 15px; align-items: flex-start;">
+                    <textarea
+                        id="answerText"
+                        name="answer"
+                        placeholder="Type or use the microphone to speak your answer..."
+                        required
+                    ></textarea>
+
+                    <button type="button" id="micBtn" class="mic-btn" onclick="toggleListening()">
+                        <i class='bx bx-microphone'></i>
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="buttons">
+
+                <button type="submit"
+                        class="submit-btn">
+
+                    Submit Answer
+
+                </button>
+
+                <button type="button"
+                        class="next-btn"
+                        onclick="window.location.href='/interview'">
+
+                    Next Question
+
+                </button>
+
+            </div>
+
+        </form>
+
+        {% if success %}
+
+        <div class="success">
+
+            <h2>
+
+                ✅ Interview Submitted Successfully
+
+            </h2>
+
+            <p>
+
+                Your interview response has been saved
+                and analyzed successfully by AcePrep AI.
+
+            </p>
+
+        </div>
+
+        {% endif %}
+
+        {% if feedback %}
+        <!-- AI ANALYSIS -->
+        <div class="analysis">
+            <h2>AI Interview Analysis</h2>
+            <div style="white-space: pre-wrap; color: #cbd5e1; line-height: 1.8; font-size: 17px;">
+                {{ feedback }}
+            </div>
+        </div>
+        {% endif %}
+
+    </div>
+
+    <script>
+        // TEXT TO SPEECH
+        function speakQuestion() {
+            const text = document.getElementById('interviewQuestion').innerText;
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = 0.9;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // Auto-speak on load if it's a new question
+        window.onload = () => {
+            const hasFeedback = document.querySelector('.analysis') !== null;
+            if (!hasFeedback) {
+                setTimeout(speakQuestion, 1000);
+            }
+        };
+
+        // SPEECH TO TEXT
+        let recognition;
+        let isListening = false;
+
+        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            recognition = new SpeechRecognition();
+            recognition.continuous = true;
+            recognition.interimResults = true;
+            recognition.lang = 'en-US';
+
+            recognition.onresult = (event) => {
+                let finalTranscript = '';
+                for (let i = event.resultIndex; i < event.results.length; ++i) {
+                    if (event.results[i].isFinal) {
+                        finalTranscript += event.results[i][0].transcript;
+                    }
+                }
+                if (finalTranscript) {
+                    document.getElementById('answerText').value += finalTranscript + ' ';
+                }
+            };
+
+            recognition.onend = () => {
+                isListening = false;
+                document.getElementById('micBtn').classList.remove('listening');
+            };
+
+            recognition.onerror = (event) => {
+                console.error("Speech Recognition Error:", event.error);
+                stopListening();
+            };
+        }
+
+        function toggleListening() {
+            if (!recognition) {
+                alert("Speech recognition is not supported in this browser.");
+                return;
+            }
+
+            if (isListening) {
+                stopListening();
+            } else {
+                startListening();
+            }
+        }
+
+        function startListening() {
+            isListening = true;
+            document.getElementById('micBtn').classList.add('listening');
+            recognition.start();
+        }
+
+        function stopListening() {
+            isListening = false;
+            document.getElementById('micBtn').classList.remove('listening');
+            recognition.stop();
+        }
+    </script>
+
+</body>
+
+</html>
+/html>

@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Performance Analytics | AcePrep AI</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
+          rel='stylesheet'>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            background:#020817;
+            color:white;
+            padding:40px;
+            overflow-x:hidden;
+        }
+
+        /* TOP */
+
+        .top{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:40px;
+            flex-wrap:wrap;
+            gap:20px;
+        }
+
+        .title h1{
+            color:#00c3ff;
+            font-size:48px;
+            margin-bottom:10px;
+        }
+
+        .title p{
+            color:#cbd5e1;
+            line-height:1.8;
+            font-size:18px;
+        }
+
+        .back-btn{
+            text-decoration:none;
+            padding:15px 30px;
+            background:#00c3ff;
+            color:black;
+            border-radius:12px;
+            font-weight:bold;
+            transition:0.3s;
+        }
+
+        .back-btn:hover{
+            background:white;
+            transform:scale(1.05);
+        }
+
+        /* SUMMARY */
+
+        .summary{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:25px;
+            margin-bottom:40px;
+        }
+
+        .summary-card{
+            background:#031129;
+            padding:32px;
+            border-radius:22px;
+            border:1px solid #0ea5e9;
+            transition:0.3s;
+        }
+
+        .summary-card:hover{
+            transform:translateY(-8px);
+            box-shadow:0 0 25px rgba(0,195,255,0.2);
+        }
+
+        .summary-card i{
+            font-size:50px;
+            color:#00c3ff;
+            margin-bottom:20px;
+        }
+
+        .summary-card h2{
+            margin-bottom:15px;
+            color:#cbd5e1;
+            font-size:22px;
+        }
+
+        .summary-card h1{
+            color:#00ff99;
+            font-size:42px;
+        }
+
+        /* MAIN CONTAINER */
+
+        .container{
+            display:grid;
+            grid-template-columns:2fr 1fr;
+            gap:30px;
+        }
+
+        /* CHART */
+
+        .chart-box{
+            background:#031129;
+            padding:40px;
+            border-radius:25px;
+            border:1px solid #0ea5e9;
+        }
+
+        .chart-box h2{
+            color:#00c3ff;
+            margin-bottom:30px;
+            font-size:32px;
+        }
+
+        /* ANALYSIS */
+
+        .analysis{
+            background:#031129;
+            padding:35px;
+            border-radius:25px;
+            border:1px solid #0ea5e9;
+        }
+
+        .analysis h2{
+            color:#00c3ff;
+            margin-bottom:25px;
+            font-size:30px;
+        }
+
+        .analysis-box{
+            background:#081a3a;
+            padding:22px;
+            border-radius:18px;
+            margin-bottom:22px;
+            border-left:5px solid #00c3ff;
+        }
+
+        .analysis-box h3{
+            color:#00ff99;
+            margin-bottom:12px;
+            font-size:20px;
+        }
+
+        .analysis-box p{
+            color:#cbd5e1;
+            line-height:1.9;
+            font-size:16px;
+        }
+
+        /* AI REPORT */
+
+        .report{
+            margin-top:40px;
+            background:#031129;
+            padding:40px;
+            border-radius:25px;
+            border:1px solid #0ea5e9;
+        }
+
+        .report h2{
+            color:#00c3ff;
+            margin-bottom:25px;
+            font-size:34px;
+        }
+
+        .report p{
+            color:#cbd5e1;
+            line-height:2;
+            margin-bottom:18px;
+            font-size:17px;
+        }
+
+        .badge{
+            display:inline-block;
+            background:#00c3ff;
+            color:black;
+            padding:10px 18px;
+            border-radius:10px;
+            font-weight:bold;
+            margin-bottom:25px;
+        }
+
+        /* SKILLS */
+
+        .skills{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:25px;
+            margin-top:35px;
+        }
+
+        .skill-card{
+            background:#081a3a;
+            padding:25px;
+            border-radius:18px;
+            border:1px solid rgba(255,255,255,0.05);
+        }
+
+        .skill-card h3{
+            color:#00ff99;
+            margin-bottom:18px;
+            font-size:22px;
+        }
+
+        .progress{
+            width:100%;
+            height:14px;
+            background:#1e293b;
+            border-radius:10px;
+            overflow:hidden;
+            margin-bottom:12px;
+        }
+
+        .progress-bar{
+            height:100%;
+            background:#00c3ff;
+            border-radius:10px;
+        }
+
+        .skill-card p{
+            color:#cbd5e1;
+            line-height:1.8;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:950px){
+
+            .container{
+                grid-template-columns:1fr;
+            }
+
+        }
+
+        @media(max-width:768px){
+
+            body{
+                padding:20px;
+            }
+
+            .chart-box,
+            .analysis,
+            .report{
+                padding:25px;
+            }
+
+            .title h1{
+                font-size:36px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- TOP -->
+
+    <div class="top">
+
+        <div class="title">
+
+            <h1>Performance Analytics</h1>
+
+            <p>
+
+                AI powered performance tracking system
+                for MCQs, interviews and technical skills.
+
+            </p>
+
+        </div>
+
+        <a href="/dashboard"
+           class="back-btn">
+
+            Back To Dashboard
+
+        </a>
+
+    </div>
+
+    <!-- SUMMARY -->
+
+    <div class="summary">
+
+        <div class="summary-card">
+
+            <i class='bx bx-book-open'></i>
+
+            <h2>MCQ Performance</h2>
+
+            <h1>{{ mcq_score }}%</h1>
+
+        </div>
+
+        <div class="summary-card">
+
+            <i class='bx bx-microphone'></i>
+
+            <h2>Interview Skills</h2>
+
+            <h1>88%</h1>
+
+        </div>
+
+        <div class="summary-card">
+
+            <i class='bx bx-brain'></i>
+
+            <h2>AI Accuracy</h2>
+
+            <h1>92%</h1>
+
+        </div>
+
+        <div class="summary-card">
+
+            <i class='bx bx-line-chart'></i>
+
+            <h2>Overall Score</h2>
+
+            <h1>90%</h1>
+
+        </div>
+
+    </div>
+
+    <!-- MAIN -->
+
+    <div class="container">
+
+        <!-- CHART -->
+
+        <div class="chart-box">
+
+            <h2>
+
+                AI Performance Chart
+
+            </h2>
+
+            <canvas id="myChart"></canvas>
+
+        </div>
+
+        <!-- ANALYSIS -->
+
+        <div class="analysis">
+
+            <h2>
+
+                AI Analysis
+
+            </h2>
+
+            <div class="analysis-box">
+
+                <h3>
+
+                    Technical Skills
+
+                </h3>
+
+                <p>
+
+                    Your technical understanding is improving
+                    consistently in programming and AI concepts.
+
+                </p>
+
+            </div>
+
+            <div class="analysis-box">
+
+                <h3>
+
+                    Communication
+
+                </h3>
+
+                <p>
+
+                    Your communication skills are good
+                    but require more confidence practice.
+
+                </p>
+
+            </div>
+
+            <div class="analysis-box">
+
+                <h3>
+
+                    Problem Solving
+
+                </h3>
+
+                <p>
+
+                    Your logical thinking and MCQ solving
+                    ability is above average.
+
+                </p>
+
+            </div>
+
+            <div class="analysis-box">
+
+                <h3>
+
+                    Interview Confidence
+
+                </h3>
+
+                <p>
+
+                    AI detected strong confidence level
+                    during mock interviews.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- REPORT -->
+
+    <div class="report">
+
+        <div class="badge">
+
+            🤖 AI Generated Performance Report
+
+        </div>
+
+        <h2>
+
+            Detailed AI Evaluation
+
+        </h2>
+
+        <p>
+
+            AcePrep AI continuously analyzes your
+            MCQ practice sessions and interview
+            performances to identify your strengths
+            and weaknesses.
+
+        </p>
+
+        <p>
+
+            Based on your recent performance,
+            you are performing strongly in
+            technical problem solving and
+            programming logic.
+
+        </p>
+
+        <p>
+
+            Continue practicing AI generated
+            interviews and technical MCQs
+            daily to further improve your
+            career preparation.
+
+        </p>
+
+        <!-- SKILLS -->
+
+        <div class="skills">
+
+            <div class="skill-card">
+
+                <h3>Python</h3>
+
+                <div class="progress">
+
+                    <div class="progress-bar"
+                         style="width:90%">
+                    </div>
+
+                </div>
+
+                <p>
+
+                    Excellent understanding of
+                    Python programming concepts.
+
+                </p>
+
+            </div>
+
+            <div class="skill-card">
+
+                <h3>Artificial Intelligence</h3>
+
+                <div class="progress">
+
+                    <div class="progress-bar"
+                         style="width:85%">
+                    </div>
+
+                </div>
+
+                <p>
+
+                    Good AI and Machine Learning
+                    fundamentals.
+
+                </p>
+
+            </div>
+
+            <div class="skill-card">
+
+                <h3>Communication</h3>
+
+                <div class="progress">
+
+                    <div class="progress-bar"
+                         style="width:78%">
+                    </div>
+
+                </div>
+
+                <p>
+
+                    Communication skills are
+                    improving consistently.
+
+                </p>
+
+            </div>
+
+            <div class="skill-card">
+
+                <h3>Problem Solving</h3>
+
+                <div class="progress">
+
+                    <div class="progress-bar"
+                         style="width:92%">
+                    </div>
+
+                </div>
+
+                <p>
+
+                    Strong analytical and
+                    problem solving skills.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- CHART JS -->
+
+    <script>
+
+        const ctx = document.getElementById('myChart');
+
+        new Chart(ctx, {
+
+            type: 'bar',
+
+            data: {
+
+                labels: [
+
+                    'MCQ',
+                    'Interview',
+                    'Technical',
+                    'Communication',
+                    'Problem Solving'
+
+                ],
+
+                datasets: [{
+
+                    label: 'Performance',
+
+                    data: [
+
+                        {{ mcq_score }},
+                        88,
+                        90,
+                        78,
+                        92
+
+                    ],
+
+                    backgroundColor: [
+
+                        '#00c3ff',
+                        '#00ff99',
+                        '#38bdf8',
+                        '#22c55e',
+                        '#06b6d4'
+
+                    ],
+
+                    borderRadius:10,
+                    borderWidth:0
+
+                }]
+
+            },
+
+            options: {
+
+                responsive:true,
+
+                plugins: {
+
+                    legend: {
+
+                        labels: {
+
+                            color:'white'
+
+                        }
+
+                    }
+
+                },
+
+                scales: {
+
+                    y: {
+
+                        beginAtZero:true,
+
+                        ticks: {
+
+                            color:'white'
+
+                        },
+
+                        grid: {
+
+                            color:'rgba(255,255,255,0.08)'
+
+                        }
+
+                    },
+
+                    x: {
+
+                        ticks: {
+
+                            color:'white'
+
+                        },
+
+                        grid: {
+
+                            color:'rgba(255,255,255,0.08)'
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

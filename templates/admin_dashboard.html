@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - AcePrep AI</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:'Poppins',sans-serif;
+            background:#eef4ff;
+            display:flex;
+        }
+
+        .sidebar{
+            width:280px;
+            height:100vh;
+            background:linear-gradient(180deg,#0f172a,#1e293b,#312e81);
+            position:fixed;
+            left:0;
+            top:0;
+            padding:30px 20px;
+            color:white;
+        }
+
+        .admin-profile{
+            text-align:center;
+            margin-bottom:40px;
+        }
+
+        .admin-profile img{
+            width:100px;
+            height:100px;
+            border-radius:50%;
+            border:4px solid #22d3ee;
+            box-shadow:0 0 20px #22d3ee;
+            margin-bottom:15px;
+        }
+
+        .admin-profile h2{
+            font-size:28px;
+        }
+
+        .admin-profile p{
+            color:#cbd5e1;
+            margin-top:5px;
+        }
+
+        .menu a{
+            display:block;
+            text-decoration:none;
+            color:white;
+            padding:15px 20px;
+            margin-bottom:14px;
+            border-radius:14px;
+            font-size:17px;
+            font-weight:600;
+            transition:0.4s;
+            background:rgba(255,255,255,0.05);
+        }
+
+        .menu a:hover{
+            background:#06b6d4;
+            transform:translateX(5px);
+        }
+
+        .logout{
+            background:#dc2626 !important;
+        }
+
+        .main-content{
+            margin-left:280px;
+            width:calc(100% - 280px);
+            padding:40px;
+        }
+
+        .top-header{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:40px;
+        }
+
+        .top-header h1{
+            font-size:40px;
+            color:#0f172a;
+        }
+
+        .badge{
+            background:#06b6d4;
+            color:white;
+            padding:12px 24px;
+            border-radius:14px;
+            font-weight:700;
+        }
+
+        .cards{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+            gap:25px;
+            margin-bottom:40px;
+        }
+
+        .card{
+            background:white;
+            padding:35px;
+            border-radius:24px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .card h2{
+            color:#64748b;
+            margin-bottom:15px;
+            font-size:20px;
+        }
+
+        .card h1{
+            font-size:48px;
+            color:#0f172a;
+        }
+
+        .table-container{
+            background:white;
+            padding:30px;
+            border-radius:24px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .table-header{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:25px;
+        }
+
+        .table-header h2{
+            font-size:30px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        table th{
+            background:#0f172a;
+            color:white;
+            padding:16px;
+            text-align:left;
+        }
+
+        table td{
+            padding:16px;
+            border-bottom:1px solid #e2e8f0;
+        }
+
+        tr:hover{
+            background:#f8fafc;
+        }
+
+        .btn{
+            padding:10px 16px;
+            border:none;
+            border-radius:10px;
+            color:white;
+            cursor:pointer;
+            font-weight:600;
+        }
+
+        .edit{
+            background:#2563eb;
+        }
+
+        .delete{
+            background:#dc2626;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="sidebar">
+
+        <div class="admin-profile">
+
+            <img src="{{ url_for('static', filename='images/logo.png') }}">
+
+            <h2>AcePrep AI</h2>
+
+            <p>Admin Control Panel</p>
+
+        </div>
+
+        <div class="menu">
+
+            <a href="/admin_dashboard">Dashboard</a>
+
+            <a href="/mcq_results">MCQ Results</a>
+
+            <a href="/interview_results">Interview Results</a>
+
+            <a href="/">Home Page</a>
+
+            <a href="/logout" class="logout">
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="main-content">
+
+        <div class="top-header">
+
+            <div>
+                <h1>Admin Dashboard</h1>
+            </div>
+
+            <div class="badge">
+                Admin Access
+            </div>
+
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <h2>Total Users</h2>
+                <h1>{{ total_users }}</h1>
+            </div>
+
+            <div class="card">
+                <h2>MCQ Attempts</h2>
+                <h1>{{ total_mcqs }}</h1>
+            </div>
+
+            <div class="card">
+                <h2>AI Interviews</h2>
+                <h1>{{ total_interviews }}</h1>
+            </div>
+
+        </div>
+
+        <div class="table-container">
+
+            <div class="table-header">
+
+                <h2>Registered Users</h2>
+
+            </div>
+
+            <table>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Password</th>
+                    <th>Actions</th>
+                </tr>
+
+                {% for user in users %}
+
+                <tr>
+
+                    <td>{{ user.id }}</td>
+
+                    <td>{{ user.name }}</td>
+
+                    <td>{{ user.email }}</td>
+
+                    <td>Encrypted</td>
+
+                    <td>
+
+                        <a href="/edit_user/{{ user.id }}">
+                            <button class="btn edit">
+                                Edit
+                            </button>
+                        </a>
+
+                        <a href="/delete_user/{{ user.id }}">
+                            <button class="btn delete">
+                                Delete
+                            </button>
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

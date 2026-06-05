@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | AcePrep AI</title>
+
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            background:#020817;
+            color:white;
+            display:flex;
+            overflow-x:hidden;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar{
+            width:290px;
+            height:100vh;
+            background:linear-gradient(180deg,#031129,#071a3a,#0f172a);
+            padding:30px 20px;
+            border-right:1px solid #0ea5e9;
+            position:fixed;
+            overflow-y:auto;
+        }
+
+        .logo{
+            text-align:center;
+            margin-bottom:40px;
+        }
+
+        .logo img{
+            width:120px;
+            height:120px;
+            border-radius:50%;
+            object-fit:cover;
+            border:4px solid #00c3ff;
+            box-shadow:0 0 30px #00c3ff;
+            margin-bottom:15px;
+            animation:floatImage 4s ease-in-out infinite;
+        }
+
+        @keyframes floatImage{
+
+            0%{
+                transform:translateY(0px);
+            }
+
+            50%{
+                transform:translateY(-12px);
+            }
+
+            100%{
+                transform:translateY(0px);
+            }
+
+        }
+
+        .logo h2{
+            color:#00c3ff;
+            font-size:32px;
+            margin-bottom:6px;
+        }
+
+        .logo p{
+            color:#cbd5e1;
+            font-size:15px;
+        }
+
+        .menu a{
+            display:flex;
+            align-items:center;
+            gap:15px;
+            text-decoration:none;
+            color:white;
+            padding:17px;
+            margin-bottom:15px;
+            border-radius:14px;
+            background:#081a3a;
+            transition:0.3s;
+            font-size:17px;
+            border:1px solid transparent;
+        }
+
+        .menu a:hover{
+            background:#00c3ff;
+            color:black;
+            transform:translateX(8px);
+            border:1px solid white;
+        }
+
+        .menu i{
+            font-size:24px;
+        }
+
+        .logout{
+            background:#dc2626 !important;
+        }
+
+        .logout:hover{
+            background:#ef4444 !important;
+            color:white !important;
+        }
+
+        /* MAIN */
+
+        .main{
+            margin-left:290px;
+            width:100%;
+            padding:40px;
+        }
+
+        .top{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:40px;
+            flex-wrap:wrap;
+            gap:20px;
+        }
+
+        .welcome h1{
+            font-size:48px;
+            color:#00c3ff;
+            margin-bottom:12px;
+        }
+
+        .welcome span{
+            color:white;
+        }
+
+        .welcome p{
+            color:#cbd5e1;
+            font-size:18px;
+            line-height:1.7;
+        }
+
+        .badge{
+            background:#00c3ff;
+            color:black;
+            padding:14px 24px;
+            border-radius:14px;
+            font-weight:bold;
+            box-shadow:0 0 20px rgba(0,195,255,0.5);
+        }
+
+        /* STATS */
+
+        .stats{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+            gap:25px;
+            margin-bottom:35px;
+        }
+
+        .stat-card{
+            background:#031129;
+            padding:30px;
+            border-radius:22px;
+            border:1px solid #0ea5e9;
+            transition:0.3s;
+        }
+
+        .stat-card:hover{
+            transform:translateY(-8px);
+            box-shadow:0 0 25px rgba(0,195,255,0.3);
+        }
+
+        .stat-card h3{
+            color:#cbd5e1;
+            margin-bottom:15px;
+            font-size:18px;
+        }
+
+        .stat-card h1{
+            font-size:42px;
+            color:#00c3ff;
+        }
+
+        /* CARDS */
+
+        .cards{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+            gap:25px;
+            margin-bottom:40px;
+        }
+
+        .card{
+            background:#031129;
+            padding:32px;
+            border-radius:22px;
+            border:1px solid #0ea5e9;
+            transition:0.3s;
+            position:relative;
+            overflow:hidden;
+        }
+
+        .card::before{
+            content:'';
+            position:absolute;
+            width:200px;
+            height:200px;
+            background:rgba(0,195,255,0.06);
+            border-radius:50%;
+            top:-80px;
+            right:-80px;
+        }
+
+        .card:hover{
+            transform:translateY(-10px);
+            box-shadow:0 0 30px rgba(0,195,255,0.3);
+        }
+
+        .card i{
+            font-size:52px;
+            color:#00c3ff;
+            margin-bottom:20px;
+        }
+
+        .card h2{
+            margin-bottom:16px;
+            font-size:28px;
+        }
+
+        .card p{
+            color:#cbd5e1;
+            line-height:1.8;
+            margin-bottom:28px;
+        }
+
+        .card a{
+            text-decoration:none;
+            padding:13px 24px;
+            background:#00c3ff;
+            color:black;
+            border-radius:10px;
+            font-weight:bold;
+            display:inline-block;
+            transition:0.3s;
+        }
+
+        .card a:hover{
+            background:white;
+            transform:scale(1.05);
+        }
+
+        /* HERO */
+
+        .hero{
+            background:linear-gradient(135deg,#031129,#071a3a);
+            padding:45px;
+            border-radius:25px;
+            border:1px solid #0ea5e9;
+            position:relative;
+            overflow:hidden;
+        }
+
+        .hero::before{
+            content:'';
+            position:absolute;
+            width:350px;
+            height:350px;
+            background:rgba(0,195,255,0.08);
+            border-radius:50%;
+            top:-150px;
+            right:-120px;
+        }
+
+        .hero h2{
+            font-size:40px;
+            color:#00c3ff;
+            margin-bottom:22px;
+        }
+
+        .hero p{
+            color:#cbd5e1;
+            line-height:1.9;
+            margin-bottom:35px;
+            max-width:850px;
+            font-size:17px;
+        }
+
+        .buttons{
+            display:flex;
+            flex-wrap:wrap;
+            gap:20px;
+        }
+
+        .btn{
+            text-decoration:none;
+            padding:15px 30px;
+            background:#00c3ff;
+            color:black;
+            font-weight:bold;
+            border-radius:12px;
+            transition:0.3s;
+        }
+
+        .btn:hover{
+            background:white;
+            transform:scale(1.05);
+        }
+
+        @media(max-width:900px){
+
+            .sidebar{
+                width:100%;
+                height:auto;
+                position:relative;
+            }
+
+            .main{
+                margin-left:0;
+            }
+
+            body{
+                flex-direction:column;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <div class="logo">
+
+            <img src="{{ url_for('static', filename='images/AI.png') }}">
+
+            <h2>AcePrep AI</h2>
+
+            <p>AI Powered Preparation Platform</p>
+
+        </div>
+
+        <div class="menu">
+
+            <a href="/dashboard">
+                <i class='bx bxs-dashboard'></i>
+                Dashboard
+            </a>
+
+            <a href="/mcq">
+                <i class='bx bx-book'></i>
+                AI MCQ Practice
+            </a>
+
+            <a href="/interview">
+                <i class='bx bx-microphone'></i>
+                AI Interview
+            </a>
+
+            <a href="/performance">
+                <i class='bx bx-line-chart'></i>
+                Performance Analytics
+            </a>
+
+            <a href="/career">
+                <i class='bx bx-brain'></i>
+                Career Prediction
+            </a>
+
+            <a href="/">
+                <i class='bx bx-home'></i>
+                Home Page
+            </a>
+
+            <a href="/logout" class="logout">
+                <i class='bx bx-log-out'></i>
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- MAIN -->
+
+    <div class="main">
+
+        <div class="top">
+
+            <div class="welcome">
+
+                <h1>
+                    Welcome,
+                    <span>{{ username }}</span>
+                </h1>
+
+                <p>
+                    Prepare smarter with AI powered interviews,
+                    MCQs and analytics.
+                </p>
+
+            </div>
+
+            <div class="badge">
+                AI Smart Dashboard
+            </div>
+
+        </div>
+
+        <!-- STATS -->
+
+        <div class="stats">
+
+            <div class="stat-card">
+
+                <h3>Total MCQs Attempted</h3>
+
+                <h1>{{ total_mcqs }}</h1>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h3>AI Interviews</h3>
+
+                <h1>{{ total_interviews }}</h1>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h3>Performance Score</h3>
+
+                <h1>{{ score }}%</h1>
+
+            </div>
+
+        </div>
+
+        <!-- CARDS -->
+
+        <div class="cards">
+
+            <div class="card">
+
+                <i class='bx bx-book-open'></i>
+
+                <h2>AI MCQ Practice</h2>
+
+                <p>
+                    Practice AI generated MCQs with timer,
+                    categories and instant results.
+                </p>
+
+                <a href="/mcq">
+                    Start Practice
+                </a>
+
+            </div>
+
+            <div class="card">
+
+                <i class='bx bx-user-voice'></i>
+
+                <h2>AI Interview</h2>
+
+                <p>
+                    Improve technical and HR interview
+                    skills with AI system.
+                </p>
+
+                <a href="/interview">
+                    Start Interview
+                </a>
+
+            </div>
+
+            <div class="card">
+
+                <i class='bx bx-bar-chart-alt'></i>
+
+                <h2>Performance Analytics</h2>
+
+                <p>
+                    Analyze your strengths and
+                    weaknesses using AI tracking.
+                </p>
+
+                <a href="/performance">
+                    View Analytics
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- HERO -->
+
+        <div class="hero">
+
+            <h2>
+                AI Powered Learning Experience 🚀
+            </h2>
+
+            <p>
+                AcePrep AI helps students prepare for
+                interviews, aptitude tests and technical
+                assessments using Artificial Intelligence.
+            </p>
+
+            <div class="buttons">
+
+                <a href="/mcq" class="btn">
+                    Start MCQ Test
+                </a>
+
+                <a href="/interview" class="btn">
+                    Start AI Interview
+                </a>
+
+                <a href="/performance" class="btn">
+                    View Performance
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
