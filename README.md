@@ -65,6 +65,9 @@ AcePrep-AI/
 │   └── admin_dashboard.html
 │
 ├── uploads/                        # User-uploaded files
+├── docs/
+│   ├── AcePrep AI_Report.pdf          # Project report document
+│   └── AcePrep AI_PPT.pptx            # Project presentation
 │
 └── README.md
 ```
@@ -149,7 +152,7 @@ ADMIN_PASSWORD=your_admin_password
 [Screenshots will be added here]
 
 ## 🔗 Live Demo
-[Live demo URL coming soon]
+[Demo Code on Google Drive](https://drive.google.com/file/d/1hMwyfwHAJkkEn_CKirNJ5km5rM3uDXRJ/view?usp=drivesdk)
 
 ## 📋 Future Improvements
 - Integration with popular interview platforms
