@@ -72,7 +72,11 @@ AcePrep-AI/
 └── README.md
 ```
 
-## 🚀 Installation
+## � Project Files
+- [AcePrep AI Report (PDF)](docs/AcePrep%20AI_Report.pdf)
+- [AcePrep AI Presentation (PPTX)](docs/AcePrep%20AI_PPT.pptx) — available in PPTX format; you can export or save it as PDF if needed.
+
+## �🚀 Installation
 
 ### Prerequisites
 - Python 3.8 or higher
@@ -178,7 +182,9 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 # 👨‍💻 Developer Information
 
-**Developed By:** Naseem Hayyat  
+**Developed By:** M Naseem Hayyat  
+Supervisor: Mr Faisal Hafeez  
+Department of Information Technology
 University of Layyah  
 📧 Email: naseem.hayyat23@mail.com  
 📞 Contact: +92 303 2590618

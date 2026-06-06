@@ -2,7 +2,7 @@ import os
 import sqlite3
 import random
 import json
-from flask import Flask, render_template, request, redirect, session, url_for, flash
+from flask import Flask, render_template, request, redirect, session, url_for, flash, send_from_directory
 from groq import Groq
 from dotenv import load_dotenv
 from werkzeug.security import generate_password_hash, check_password_hash
@@ -362,6 +362,10 @@ def career():
 def logout():
     session.clear()
     return redirect(url_for("home"))
+
+@app.route('/docs/<path:filename>')
+def download_doc(filename):
+    return send_from_directory(os.path.join(app.root_path, 'docs'), filename)
 
 # =========================================
 # ADMIN ROUTES
